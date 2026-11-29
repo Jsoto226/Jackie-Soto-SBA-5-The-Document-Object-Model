@@ -1,11 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+    <title>Personal Blog Platform</title>
+  </head>
+  <body>
+    <header>
+      <h1>My Personal Blog</h1>
+    </header>
+
+    <main>
+      <section aria-labelledby="form-heading">
+        <h2 id="form-heading">Create or Edit a Post</h2>
+        <form id="post-form" novalidate>
+          <div>
+            <label for="post-title"> Title </label>
+            <input
+              type="text"
+              id="post-title"
+              name="title"
+              placeholder="Enter post title"
+            />
+            <span id="title-error" class="error-msg" aria-live="polite"></span>
+          </div>
+
+          <div>
+            <label for="post-content"> Content </label>
+            <textarea
+              id="post-content"
+              name="content"
+              rows="5"
+              placeholder="Write your thoughts..."
+            ></textarea>
+            <span
+              id="content-error"
+              class="error-msg"
+              aria-live="polite"
+            ></span>
+          </div>
+
+          <button type="submit" id="submit-btn">Publish Post</button>
+          <button type="button" id="cancel-edit-btn" hidden>Cancel Edit</button>
+        </form>
+      </section>
+
+      <section aria-labelledby="posts-heading">
+        <h2 id="posts-heading">Published Posts</h2>
+        <div id="posts-container"></div>
+      </section>
+    </main>
+  </body>
 </html>
