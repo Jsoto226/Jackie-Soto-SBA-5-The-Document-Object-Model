@@ -6,13 +6,13 @@ let editingPostId = null;
 
 // DOM elements references
 const postForm = document.querySelector("#post-form");
-const titleInput = document.querySelector("post-title");
-const contentInput = document.querySelector("post-content");
-const titleError = document.querySelector("title-error");
-const contentError = document.querySelector("content-error");
-const submitBtn = document.querySelector("submit-btn");
-const cancelEditBtn = document.querySelector("cancel-edit-btn");
-const postContainer = document.querySelector("posts-container");
+const titleInput = document.querySelector("#post-title");
+const contentInput = document.querySelector("#post-content");
+const titleError = document.querySelector("#title-error");
+const contentError = document.querySelector("#content-error");
+const submitBtn = document.querySelector("#submit-btn");
+const cancelEditBtn = document.querySelector("#cancel-edit-btn");
+const postContainer = document.querySelector("#posts-container");
 
 console.log("DOM elements selected:", {
     postForm,
@@ -32,6 +32,11 @@ function loadPostsFromStorage() {
         console.log("Parsed posts from localStorage:", parsedPosts);
         returnArray.isArray(parsedPosts) ? parsedPosts : [];
     } catch (error) {
-        
+
     }
+}
+
+function savePostsToStorage(postsArray) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(postsArray));
+    console.log("Saved posts to localStorage:", postsArray);
 }
