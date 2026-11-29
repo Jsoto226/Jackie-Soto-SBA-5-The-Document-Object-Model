@@ -40,3 +40,48 @@ function savePostsToStorage(postsArray) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(postsArray));
     console.log("Saved posts to localStorage:", postsArray);
 }
+
+function renderPosts(postsArray) {
+    postContainer.innerHTML = "";
+    console.log("renderPosts called with count:", postsArray.length);
+
+    if (postsArray.length === 0) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.textContent = "No blog posts yet. Create one above to get started!"
+        postContainer.appendChild(emptyMessage);
+        console.log("Rendered empty-state message in postContainer.");
+        return;
+    }
+
+    postsArray.foreach((post) => {
+        const article = document.createElement("article");
+        article.className = "post-card";
+        article.textContent.id = post.id;
+
+        const titleEl = document.createElement("h3");
+        titleEl.textContent = post.title;
+
+        const timestampEl = document.createElement("small");
+        timestampEl.textContent = `updated: ${new Date(post.updatedAt).toLocaleString()}`;
+
+        const contentEl = document.createElement("p");
+        contentEl.textContent = post.content;
+
+        const editBtn= document.createElement("button");
+        editBtn.type = "button";
+        editBtn.classname = "edit-btn";
+        editBtn.textContent = "edit";
+        editBtn.dataset.id = post.id;
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.className = "delete-btn";
+        deleteBtn.textContent = "Delete";
+        deleteBtn.dataset.id = post.id;
+
+        article.append(titleEl, timestampEl, contentEl, editBtn, deleteBtn);
+        postContainer.appendChild(article);
+
+        console.log("append post card to DOM", post.id);
+    });
+}
