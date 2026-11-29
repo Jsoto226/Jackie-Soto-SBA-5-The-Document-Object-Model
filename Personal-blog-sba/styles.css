@@ -1,0 +1,161 @@
+:root {
+    /* Color Palette */
+    --lilac-soft: #c8b8db;
+    --sage-muted: #8eb897;
+    --mint-pale: #c3e8bd;
+    --teal-dark: #084c61;
+    --plum-accent: #623b5a;
+
+    /* Semantic UI Tokens */
+    --bg-page: #f5f8f6;
+    --bg-surface: #ffffff;
+    --text-primary: #0f172a;
+    --text-muted: #475569;
+    --border-subtle: #cbd5e1;
+}
+
+* {
+    box-sizing:border-box
+}
+
+body {
+  font-family: system-ui, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  max-width: 760px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: var(--bg-page);  
+}
+
+header {
+    border-bottom: 3px solid var(--teal-dark);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+header h1 {
+    margin: 0;
+    color: var(--teal-dark)
+}
+
+section {
+    margin-bottom: 2rem;
+}
+
+form,
+.post-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--sage-muted);
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+form > div {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    color: var(--teal-dark);
+    margin-bottom: 0.35rem;
+}
+
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--text-primary);
+    background-color: #ffffff;
+}
+
+input[type="text"]:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--teal-dark);
+    outline-offset: 1px;
+    border-color: var(--teal-dark);
+}
+
+.error-msg {
+    display: block;
+    color: var(--plum-accent);
+    font-weight: 600;
+    font-size: 0.875rem;
+    min-height: 1.25rem;
+    margin-top: 0.25rem;
+}
+
+button {
+    cursor: pointer;
+    padding: 0.5rem 0.95rem;
+    border-radius: 6px;
+    border: 1px solid var(--teal-dark);
+    background-color: var(--teal-dark);
+    color: #ffffff;
+    font-size: 0.95rem;
+    margin-right: 0.5rem;
+}
+
+button:hover {
+    background-color: #063847;
+}
+
+#cancel-edit-btn {
+    background-color: var(--lilac-soft);
+    border-color: var(--plum-accent);
+    color: var(--text-primary);
+}
+
+#cancel-edit-btn-hover {
+    background-color: #b7a4cf;
+}
+
+.post-card h3 {
+    margin-top: 0;
+    margin-bottom: 0.25rem;
+    color: var(--teal-dark);
+}
+
+.post-card small {
+    display: inline-block;
+    background-color: var(--mint-pale);
+    color: var(--teal-dark);
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    margin-bottom: 0.75rem;
+}
+
+.post-card p {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    white-space: pre-wrap;
+}
+
+.edit-btn {
+    background-color: var(--sage-muted);
+    border-color: var(--teal-dark);
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.edit-btn:hover {
+    background-color: var(--mint-pale);
+}
+
+.delete-btn {
+    background-color: var(--plum-accent);
+    border-color: var(--plum-accent);
+    color: #ffffff;
+}
+
+.delete-btn:hover {
+    background-color: #4b2c45;
+}
