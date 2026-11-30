@@ -54,8 +54,8 @@ function renderPosts(postsArray) {
     console.log("Rendered empty-state message in postContainer.");
     return;
   }
-  E;
-  postsArray.foreach((post) => {
+  
+  postsArray.forEach((post) => {
     const article = document.createElement("article");
     article.className = "post-card";
     article.dataset.id = post.id;
@@ -95,8 +95,8 @@ function validateForm(title, content) {
 
   if (!title.trim()) {
     titleError.textContent = "Please enter a post title.";
+    isValid = false;
   }
-  isValid = false;
 
   if (!content.trim()) {
     contentError.textContent = "Please enter post content.";
@@ -114,9 +114,56 @@ function validateForm(title, content) {
 function resetFormMode() {
   editingPostId = null;
   postForm.reset();
-  submitBtn.textContent = "Published Post";
+  submitBtn.textContent = "Publish Post";
   cancelEditBtn.hidden = true;
   titleError.textContent = "";
   contentError.textContent = "";
   console.log("Form reset to create mode");
 }
+
+// Adding Event listener
+
+postForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  console.log("Default form submission prevented.");
+
+  const title = titleInput.value;
+  const content = contentInput.value;
+  console.log("Form submitted:", {title, content, editingPostId});
+
+  if (!validateForm(title, content)) {
+    console.log("Validation failed; post not saved.");
+    return;
+  }
+
+  const timestamp = new Date().toISOString();
+
+  if (editingPostId !== null) {
+    posts = posts.map((post) =>
+    post.id === editingPostId
+  ? {
+    ...post,
+    title: title.trim(),
+    content: content.trim(),
+    updatedAt: timestamp,
+  }
+  : post
+);
+console.log("Updated post in state:", editingPostId);
+
+  }else{
+    const newPost = {
+      id: `post_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+      title: title.trim(),
+      content: content.trim(),
+      createdAt: timestamp,
+      updatedAt: timestamp,
+    };
+    posts.unshifted(newPost);
+    console.log("Created new post in state:", newPost);
+  }
+
+  savePostsToStorage(posts);
+  renderPosts(posts);
+  resetFormMode();
+});
