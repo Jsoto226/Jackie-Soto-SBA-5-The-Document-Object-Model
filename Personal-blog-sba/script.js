@@ -159,7 +159,7 @@ console.log("Updated post in state:", editingPostId);
       createdAt: timestamp,
       updatedAt: timestamp,
     };
-    posts.unshifted(newPost);
+    posts.unshift(newPost);
     console.log("Created new post in state:", newPost);
   }
 
@@ -167,3 +167,52 @@ console.log("Updated post in state:", editingPostId);
   renderPosts(posts);
   resetFormMode();
 });
+
+postContainer.addEventListener("click", (event) => {
+  const target = event.target;
+  const postId = target.dataset.id;
+
+  if (!postId) {
+    console.log("Clicked inside postContainer without a post data-id:", target);
+    return;
+  }
+
+  if (target.classList.contains("delete-btn")) {
+    console.log("Delete button clicked for post id:", postId);
+    posts = posts.filter((post) => post.id !== postId);
+
+    if (editingPostId === postId) {
+      resetFormMode();
+    }
+
+    savePostsToStorage(posts);
+    renderPosts(posts);
+    return;
+  }
+
+  if (!target.classList.contains("edit-btn")) return;
+
+  const postToEdit = posts.find((post) => post.id === postId);
+  if (!postToEdit) return;
+
+  console.log("Edit button clicked; populating form for post:", postToEdit);
+  editingPostId = postToEdit.id;
+  titleInput.value = postToEdit.title;
+  contentInput.value = postToEdit.content;
+  submitBtn.textContent = "Save Changes";
+  cancelEditBtn.hidden = false;
+  titleError.textContent = "";
+  contentError.textContent = "";
+  titleInput.focus();
+});
+
+cancelEditBtn.addEventListener("click",() => {
+  console.log("Cancel Edit button clicked.");
+  resetFormMode();
+});
+
+// Refreshing page
+
+posts = loadPostsFromStorage();
+renderPosts(posts);
+console.log("Initial application state hydrated:", posts);
